@@ -1,26 +1,20 @@
 import { createServer } from 'node:http'
 import { app } from './app.js'
-import { assertSafeProductionConfiguration, env } from './config/env.js'
+import { env } from './config/env.js'
 import { logger } from './config/logger.js'
-import { connectDatabase, disconnectDatabase } from './database/sequelize.js'
 
 async function bootstrap(): Promise<void> {
-  assertSafeProductionConfiguration()
-  await connectDatabase()
-
   const server = createServer(app)
   server.listen(env.PORT, () => {
     logger.info(
       { port: env.PORT, docs: `${env.APP_URL}/api/docs` },
-      'Cours-Alygne Auth API démarrée.',
+      "Caisse Sociale API d\u00e9marre.",
     )
   })
 
   const shutdown = (signal: string) => {
-    logger.info({ signal }, 'Arrêt gracieux demandé.')
-    server.close(() => {
-      void disconnectDatabase().finally(() => process.exit(0))
-    })
+    logger.info({ signal }, 'Arrêt gracieux demand\u00e9.')
+    server.close(() => process.exit(0))
   }
 
   process.once('SIGINT', () => shutdown('SIGINT'))
@@ -28,6 +22,6 @@ async function bootstrap(): Promise<void> {
 }
 
 bootstrap().catch((error) => {
-  logger.fatal({ error }, 'Impossible de démarrer le serveur.')
+  logger.fatal({ error }, 'Impossible de d\u00e9marrer le serveur.')
   process.exit(1)
 })

@@ -16,6 +16,8 @@ declare global {
         sessionId: string
         emailVerifiedAt: Date | null
       }
+      role?: 'TRESORIERE' | 'PRESIDENTE' | 'MEMBRE'
+      user?: string
     }
   }
 }

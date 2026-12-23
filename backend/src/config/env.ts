@@ -23,8 +23,8 @@ const DOCUMENTED_REFRESH_PLACEHOLDER = 'change-this-refresh-secret-with-at-least
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().positive().default(3000),
-  APP_URL: z.url().default('http://localhost:3000'),
+  PORT: z.coerce.number().int().positive().default(3001),
+  APP_URL: z.url().default('http://localhost:3001'),
   FRONTEND_URL: z.url().default('http://localhost:5173'),
   TRUST_PROXY: trustProxy,
   DB_HOST: z.string().default('127.0.0.1'),
